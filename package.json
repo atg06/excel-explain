@@ -1,0 +1,27 @@
+{
+  "name": "excel-explain",
+  "version": "0.1.0",
+  "description": "Explains in plain language what an AI (or a person) changed in your Excel, Word or CSV files, and lets you undo only that part.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "excel-explain": "bin/excel-explain.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atg06/excel-explain.git"
+  }
+}
