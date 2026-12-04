@@ -3,7 +3,7 @@
 **What did the AI (or your colleague) change in this Excel, Word or CSV file?** In plain language, cell by cell.
 
 ```
-npx excel-explain budget-old.xlsx budget-new.xlsx
+npx github:atg06/excel-explain budget-old.xlsx budget-new.xlsx
 ```
 
 ```
@@ -24,6 +24,15 @@ Paragraph 2 edited:
   added:   "5"
 Paragraph 3 added: "Saygılarımızla."
 ```
+
+## Install
+Not on the npm registry yet. Install it from GitHub (needs Node.js 18+ and git):
+
+```
+npm install -g github:atg06/excel-explain
+```
+
+Then run `excel-explain ...`. To try it once without installing: `npx github:atg06/excel-explain ...`
 
 ## Why
 AI tools that "fix" spreadsheets love to replace formulas with the numbers they show today, and nobody notices until next month.
