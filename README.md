@@ -26,7 +26,7 @@ Paragraph 3 added: "Saygılarımızla."
 ```
 
 ## Install
-Not on the npm registry yet. Install it from GitHub (needs Node.js 18+ and git):
+**Install only from this GitHub repository.** We have no npm account, so `excel-explain` is not on npm. A package with the same name there is not ours; do not use `npx excel-explain` or `npm install excel-explain`. Install from GitHub (needs Node.js 18+ and git):
 
 ```
 npm install -g github:atg06/excel-explain
