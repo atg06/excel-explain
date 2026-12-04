@@ -12,7 +12,7 @@ if (flags.has('--undo')) {   // compare with the last undo-ai snapshot of the fo
   newName = pos[0]; if (!newName) die('usage: excel-explain --undo <file>');
   let dir = path.dirname(path.resolve(newName)), store = null;
   for (let d = dir; ; d = path.dirname(d)) { if (fs.existsSync(path.join(d, '.undo-ai', 'snapshots'))) { store = d; break; } if (path.dirname(d) === d) break; }
-  if (!store) die('no undo-ai snapshot found above ' + dir + ' (run: npx undo-ai snapshot <folder>)');
+  if (!store) die('no undo-ai snapshot found above ' + dir + ' (run: npx github:atg06/undo-ai snapshot <folder>)');
   const snaps = fs.readdirSync(path.join(store, '.undo-ai', 'snapshots')).filter((f) => f.endsWith('.json')).sort();
   const rel = path.relative(store, path.resolve(newName)).split(path.sep).join('/');
   let found = null; for (const s of snaps.reverse()) { const m = JSON.parse(fs.readFileSync(path.join(store, '.undo-ai', 'snapshots', s), 'utf8')); if (m.files[rel]) { found = m; break; } }
@@ -27,7 +27,7 @@ if (flags.has('--undo')) {   // compare with the last undo-ai snapshot of the fo
   excel-explain --undo report.xlsx     compare with the last undo-ai snapshot
 Options: --all (no 50-line limit)  --json`); process.exit(oldName ? 1 : 0);
   }
-  oldBuf = fs.readFileSync(oldName);
+  try { oldBuf = fs.readFileSync(oldName); } catch (e) { die(e.message); }
 }
 try {
   const d = compare(readAny(oldName, oldBuf), readAny(newName, fs.readFileSync(newName)));

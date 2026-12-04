@@ -39,3 +39,18 @@ test('zip reader handles deflate and rejects non-zip', () => {
   assert.equal(readZip(z).read('a.xml'), 'placeholder'); assert.throws(() => readZip(Buffer.from('not a zip at all, sorry......')), /not a zip/); assert.ok(data.length);
   assert.equal(colName(0), 'A'); assert.equal(colName(27), 'AB');
 });
+test('a formula removed after the first 50 changes is still listed under "Check these first"', () => {
+  const cells = (withFormula) => Array.from({ length: 60 }, (_, i) => `<c r="A${i + 1}"><v>${withFormula ? i : i + 1000}</v></c>`).join('') + (withFormula ? '<c r="B99"><f>SUM(A1:A60)</f><v>1770</v></c>' : '<c r="B99"><v>1770</v></c>');
+  const t = toText(compare(readXlsx(xlsx(cells(true))), readXlsx(xlsx(cells(false)))));
+  assert.match(t, /Check these first:\n {2}! Budget!B99: formula replaced by a fixed value/);
+});
+test('docx: more than 50 changes says how many were not shown', () => {
+  const doc = (ps) => writeZip({ 'word/document.xml': `<w:document><w:body>${ps.map((p) => `<w:p><w:r><w:t>${p}</w:t></w:r></w:p>`).join('')}</w:body></w:document>` });
+  const d = compare(readDocx(doc(['start'])), readDocx(doc(['start', ...Array.from({ length: 70 }, (_, i) => `new paragraph number ${i}`)])));
+  assert.equal(d.added.length, 70); assert.match(toText(d), /\.\.\. and 20 more added paragraphs \(use --all\)/);
+});
+test('the CLI reports a missing file in one line, without a stack trace', async () => {
+  const { spawnSync } = await import('node:child_process'), { fileURLToPath } = await import('node:url');
+  const p = spawnSync(process.execPath, [fileURLToPath(new URL('../bin/excel-explain.js', import.meta.url)), 'no-such-old.xlsx', 'no-such-new.xlsx'], { encoding: 'utf8' });
+  assert.equal(p.status, 1); assert.match(p.stderr, /^excel-explain: .*no-such-old\.xlsx/); assert.doesNotMatch(p.stderr, /\n\s+at /);
+});

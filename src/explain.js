@@ -73,9 +73,9 @@ export function toText(d, { limit = 50 } = {}) {
     for (const s of d.sheetsRemoved) { L.push(`Sheet deleted: "${s}"`); warn.push(`sheet "${s}" was deleted`); }
     for (const s of d.sheets) {
       L.push(`Sheet "${s.name}": ${s.changes.length} cell${s.changes.length > 1 ? 's' : ''} changed`);
-      for (const c of s.changes.slice(0, limit)) {
+      for (const [k, c] of s.changes.entries()) {   // warnings look at every change, the list shows the first `limit`
         const fx = (x) => (x.f ? x.f + (x.v != null && x.v !== '' ? ` (= ${show(x.v)})` : '') : show(x.v)), bf = fx(c.before), af = fx(c.after);
-        L.push(`  ${c.cell}: ${bf} -> ${af}` + (c.notes.length ? '   ! ' + c.notes.map((n) => NOTE[n]).join('; ') : ''));
+        if (k < limit) L.push(`  ${c.cell}: ${bf} -> ${af}` + (c.notes.length ? '   ! ' + c.notes.map((n) => NOTE[n]).join('; ') : ''));
         if (c.notes.includes('formula-removed')) warn.push(`${s.name}!${c.cell}: formula replaced by a fixed value`);
         if (c.notes.includes('error')) warn.push(`${s.name}!${c.cell}: shows an error now`);
       }
@@ -85,6 +85,7 @@ export function toText(d, { limit = 50 } = {}) {
     for (const e of d.edited.slice(0, limit)) L.push(`Paragraph ${e.para} edited:` + (e.removed ? `\n  removed: "${e.removed}"` : '') + (e.added ? `\n  added:   "${e.added}"` : ''));
     for (const a of d.added.slice(0, limit)) L.push(`Paragraph ${a.para} added: "${a.text.length > 160 ? a.text.slice(0, 157) + '...' : a.text}"`);
     for (const r of d.removed.slice(0, limit)) L.push(`Paragraph removed: "${r.text.length > 160 ? r.text.slice(0, 157) + '...' : r.text}"`);
+    for (const [what, list] of [['edited', d.edited], ['added', d.added], ['removed', d.removed]]) if (list.length > limit) L.push(`... and ${list.length - limit} more ${what} paragraphs (use --all)`);
     if (d.removed.length) warn.push(`${d.removed.length} paragraph(s) removed`);
   } else {
     for (const c of d.cells.slice(0, limit)) L.push(`Row ${c.row}, ${c.colLabel}: ${show(c.before)} -> ${show(c.after)}`);
