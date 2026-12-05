@@ -39,9 +39,9 @@ AI tools that "fix" spreadsheets love to replace formulas with the numbers they 
 `excel-explain` puts the risky changes at the top: formulas turned into fixed values, new `#REF!` errors, values that jumped by 50 % or more, deleted sheets and paragraphs.
 
 ## Works with
-- `.xlsx` `.xlsm` (all sheets, formulas, shared strings), `.docx` (body text), `.csv` (comma or semicolon, quoted fields, header names)
-- [undo-ai](https://github.com/atg06/undo-ai): `excel-explain --undo report.xlsx` compares with the last undo-ai snapshot, so you do not need to keep the old copy yourself.
-- `--json` for scripts, `--all` to show more than 50 changes.
+- `.xlsx` `.xlsm` (all sheets, formulas including filled-down ones, shared strings), `.docx` (body text), `.csv` (comma or semicolon, quoted fields, header names)
+- [undo-ai](https://github.com/atg06/undo-ai): `excel-explain --undo report.xlsx` compares with your last undo-ai snapshot (the automatic ones a restore makes are skipped), so you do not need to keep the old copy yourself.
+- `--json` for scripts, `--all` to show more than 50 changes, `--version`.
 
 No dependencies (its own small zip reader), no network, nothing uploaded. Windows, macOS, Linux, Node.js 18+.
 

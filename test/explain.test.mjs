@@ -54,3 +54,12 @@ test('the CLI reports a missing file in one line, without a stack trace', async 
   const p = spawnSync(process.execPath, [fileURLToPath(new URL('../bin/excel-explain.js', import.meta.url)), 'no-such-old.xlsx', 'no-such-new.xlsx'], { encoding: 'utf8' });
   assert.equal(p.status, 1); assert.match(p.stderr, /^excel-explain: .*no-such-old\.xlsx/); assert.doesNotMatch(p.stderr, /\n\s+at /);
 });
+test('xlsx: a filled-down (shared) formula replaced by its value is caught in every cell, not only the first', async () => {
+  const { shiftFormula } = await import('../src/read.js');
+  // this is how Excel saves =A2*B2 filled down to C4: the formula text is stored once, the other cells only point to it
+  const a = readXlsx(xlsx('<c r="C2"><f t="shared" ref="C2:C4" si="0">A2*B2+$D$1</f><v>2</v></c><c r="C3"><f t="shared" si="0"/><v>6</v></c><c r="C4"><f t="shared" si="0"/><v>12</v></c>'));
+  assert.equal(a.sheets.Budget.C3.f, '=A3*B3+$D$1'); assert.equal(a.sheets.Budget.C4.f, '=A4*B4+$D$1');
+  const b = readXlsx(xlsx('<c r="C2"><f t="shared" ref="C2:C4" si="0">A2*B2+$D$1</f><v>2</v></c><c r="C3"><v>6</v></c><c r="C4"><f t="shared" si="0"/><v>12</v></c>'));
+  assert.match(toText(compare(a, b)), /Budget!C3: formula replaced by a fixed value/);
+  assert.equal(shiftFormula('SUM(A1:B2)+LOG10(C1)+"A1"&Sheet2!A1', 1, 1), 'SUM(B2:C3)+LOG10(D2)+"A1"&Sheet2!B2');
+});
