@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Explains in plain language what an AI (or a person) changed in your Excel, Word or CSV files, and lets you undo only that part.",
   "type": "module",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "bin": {
     "excel-explain": "bin/excel-explain.js"
   },

@@ -56,4 +56,6 @@ No dependencies (its own small zip reader), no network, nothing uploaded. Window
 `undo-ai` ile birlikte: `excel-explain --undo rapor.xlsx` dosyayı son kayıtla karşılaştırır.
 
 ## License
-MIT
+Apache-2.0
+
+Previously released under MIT; since 2026-12-17 licensed under Apache-2.0.
